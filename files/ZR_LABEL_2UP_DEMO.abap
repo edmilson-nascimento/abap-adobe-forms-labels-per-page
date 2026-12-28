@@ -1,7 +1,7 @@
 *&---------------------------------------------------------------------*
 *& Report ZR_LABEL_2UP_DEMO
 *&---------------------------------------------------------------------*
-*& Demo: print N labels on A6 sheets that hold 2 labels each ("2-up").
+*& Demo: print N labels on A4 sheets that hold 2 labels each ("2-up").
 *&
 *& The trick is NOT in the ABAP: the program builds one internal table
 *& with all labels and calls the Adobe Form ONCE. The form has two
@@ -14,13 +14,12 @@
 *&   P_EACH  one call per label       -> 1 label per sheet  (problem)
 *&
 *& Objects:
-*&   ZAF_LABEL_2UP_DEMO  Adobe Form (A6, 2 content areas), built on the
+*&   ZAF_LABEL_2UP_DEMO  Adobe Form (A4, 2 content areas), built on the
 *&                       interface of the standard test form FP_TEST_00
 *&   No DDIC objects and no business data: label texts are generated.
 *&
-*& TODO(FP_TEST_00): confirm in SFP the table type and the name of the
-*& text-lines parameter of the FP_TEST_00 interface, then adjust
-*& TT_LABELS, BUILD_LABELS and CALL_FORM (marked below).
+*& Interface FP_TEST_00 has one import table: TEXTLINES (type TSFTEXT,
+*& line type TLINE). Each row is one label; the text is in TDLINE.
 *&---------------------------------------------------------------------*
 REPORT zr_label_2up_demo.
 
@@ -37,8 +36,8 @@ SELECTION-SCREEN END OF BLOCK b02.
 *----------------------------------------------------------------------*
 CLASS lcl_label_printer DEFINITION FINAL.
   PUBLIC SECTION.
-    " TODO(FP_TEST_00): table type of the text-lines parameter
-    TYPES tt_labels TYPE tline_tab.
+    " Same type as parameter TEXTLINES of interface FP_TEST_00
+    TYPES tt_labels TYPE tsftext.
 
     METHODS constructor
       IMPORTING iv_qty      TYPE i
@@ -111,7 +110,6 @@ CLASS lcl_label_printer IMPLEMENTATION.
   METHOD build_labels.
     " One table row per physical label: quantity becomes data, not copies.
     " The form decides where each row lands (top or bottom of the sheet).
-    " TODO(FP_TEST_00): text field of the line type
     DO mv_qty TIMES.
       APPEND VALUE #( tdline = |DEMO-{ sy-index WIDTH = 4 ALIGN = RIGHT PAD = '0' }| )
         TO rt_labels.
@@ -151,11 +149,10 @@ CLASS lcl_label_printer IMPLEMENTATION.
 
     ls_docparams-langu = sy-langu.
 
-    " TODO(FP_TEST_00): parameter name of the text-lines table
     CALL FUNCTION mv_fm_name
       EXPORTING
         /1bcdwb/docparams = ls_docparams
-        it_labels         = it_labels
+        textlines         = it_labels
       EXCEPTIONS
         usage_error       = 1
         system_error      = 2
