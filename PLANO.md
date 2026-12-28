@@ -46,7 +46,8 @@ Responder antes de criar qualquer objeto, porque mudam nomes e tipos.
 - ✅ **D4 - Publicar o form**: XML do LiveCycle direto no repositório
   (*View > XML Source*). Interface não precisa ser publicada, porque é standard.
 - ✅ **D5 - Escopo**: só 2 por folha. O básico e simples; quem usar evolui para N.
-- ✅ **D6 - Idioma**: tudo em inglês (README, código, comentários). Sem README
+- ✅ **D6 - Idioma**: README, código e comentários em inglês. O post é escrito
+  primeiro em português e, depois da revisão, ganha a versão em inglês. Sem README
   traduzido: o LinkedIn, se houver, é uma chamada curta em PT com os links do blog e do
   repositório.
 - ✅ **D8 - Seleção de materiais**: removida. Tela: quantidade de etiquetas, nome do form,
@@ -68,8 +69,8 @@ Responder antes de criar qualquer objeto, porque mudam nomes e tipos.
 
 ## Padrão de escrita
 
-Vale para os dois textos: inglês, frases curtas, passos no imperativo, só dados fictícios e
-**só afirmações testadas no SAP**.
+Vale para os dois textos: frases curtas, passos no imperativo, só dados fictícios e **só
+afirmações testadas no SAP**. README em inglês; post primeiro em português, depois em inglês (D6).
 
 | Conteúdo | README | Blog |
 |---|---|---|
@@ -219,7 +220,14 @@ img/
 
 Só começa com o README fechado. Base: [docs/blog-draft.md](docs/blog-draft.md).
 
-- ⬜ Reescrever o rascunho em inglês, com o que foi validado nas Fases 1 e 2.
+- ⬜ Testar os erros comuns antes de os citar. O post só os menciona se forem comprovados:
+  - ⬜ `COPIES = 3` com 1 etiqueta: esperado, a página inteira repetida.
+  - ⬜ *Go to Next Content Area* numa cópia do form, com 2 etiquetas: esperado, uma folha em
+    branco no fim.
+  - ⬜ `hidden` e `invisible`: testar ou deixar fora do post.
+- ⬜ Reescrever o rascunho em português, com o que foi validado nas Fases 1 e 2.
+- ⬜ Revisão do texto em português pelo autor.
+- ⬜ Criar a versão em inglês a partir do texto revisado.
 - ⬜ Citar o post existente "Label printing at A4 using Adobe forms" e destacar o
   diferencial: antes/depois no mesmo report, nenhum objeto DDIC Z, código pronto para baixar.
 - ⬜ Incluir os prints da Fase 3.
@@ -238,7 +246,7 @@ Só começa com o README fechado. Base: [docs/blog-draft.md](docs/blog-draft.md)
 | D3 | Dados da demo | reais · modo demo · ambos | ✅ modo demo (texto fictício) |
 | D4 | Publicar o form | abapGit · XML LiveCycle · só prints | ✅ XML LiveCycle |
 | D5 | Escopo N | só 2-up · 2-up + N-up | ✅ só 2-up; N-up citado no README |
-| D6 | Idioma | PT doc + EN código · tudo PT · tudo EN | ✅ tudo EN; LinkedIn só com chamada curta em PT |
+| D6 | Idioma | PT doc + EN código · tudo PT · tudo EN | ✅ README e código EN; post PT, depois EN; LinkedIn só com chamada curta em PT |
 | D7 | Este arquivo | apagar · virar `docs/passo-a-passo.md` | ✅ decidir no fim |
 | D8 | Seleção de materiais | remover · opcional | ✅ removida |
 | D9 | Conteúdo da etiqueta | só texto · texto + barcode | ✅ texto + barcode |
@@ -267,3 +275,4 @@ Só começa com o README fechado. Base: [docs/blog-draft.md](docs/blog-draft.md)
 | 2026-12-28 | T1, T2 e T6 passaram. XML para publicar gerado em `files/`, por testar. |
 | 2026-12-28 | README reescrito em inglês. Report movido para `files/`. |
 | 2026-12-28 | XML para publicar carregado e testado. Título do report corrigido. Busca de dados sensíveis sem ocorrências. |
+| 2026-12-28 | D6 revista: post em português primeiro, inglês depois da revisão. Fase 6 detalhada. |

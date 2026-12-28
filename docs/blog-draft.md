@@ -1,14 +1,19 @@
 # Adobe Forms - Várias etiquetas na mesma folha
 
-> **Rascunho do post para a SAP Community.** Cópia do README detalhado original, ainda em
-> português. Antes de publicar, reescrever em inglês e corrigir o que mudou no
-> [plano](../PLANO.md):
+> **Rascunho do post para a SAP Community, desatualizado.** É a cópia do primeiro README e
+> serve só como base. Será reescrito em português e, depois da revisão, em inglês.
 >
-> - Passos 1 e 2 (SE11 e interface Z): descartados, usa-se a interface do `FP_TEST_00`.
-> - Seleção por material, `MATNR`/`MAKTX` e `I_ProductDescription`: descartados, os dados são
->   fictícios.
-> - Faltam os modos `P_ONCE`/`P_EACH` (depois/antes).
-> - "Testado com S/4HANA 2023" ainda **não** é verdade: nada foi compilado nem testado.
+> A versão atual e testada está no [README](../README.md) e no [plano](../PLANO.md). O que
+> mudou em relação a este texto:
+>
+> - **Página:** A4 com bordas, não A6. As medidas abaixo não valem.
+> - **Interface:** a do form standard `FP_TEST_00`. Os passos 1 e 2 (SE11 e interface Z)
+>   foram descartados.
+> - **Dados:** fictícios, no campo `TDLINE` da tabela `TEXTLINES`. Não há seleção por
+>   material, `MATNR`/`MAKTX` nem `I_ProductDescription`.
+> - **Report:** tem os modos `P_ONCE` e `P_EACH`, que mostram o depois e o antes.
+> - **Testes:** o exemplo foi testado em S/4HANA 2023, nos dois modos.
+> - **Ainda sem teste:** `COPIES`, *Go to Next Content Area* e `hidden`/`invisible`.
 
 Exemplo de como imprimir **2 (ou N) etiquetas na mesma folha** com SAP Adobe Forms, usando
 **uma content area por etiqueta** na master page e **uma única chamada** ao formulário.
